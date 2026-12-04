@@ -8,6 +8,8 @@
     <title>Exploring eLearning Tools — Digital Learning Portfolio</title>
     <link rel="stylesheet" href="./styles.css">
     <script src="./script.js" defer></script>
+    <script src="./spotify-embed.js" defer></script>
+    <script src="https://open.spotify.com/embed/iframe-api/v1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -70,7 +72,20 @@
             <span class="week-number" aria-hidden="true">04</span>
             <div class="week-content">
               <h3 id="week-04-title"><a class="week-link" href="#week-04"><span class="sr-only">Week 4: </span>Podcasts &amp; Audio</a></h3>
-              <p class="week-status">Coming soon</p>
+              <p class="week-description">For Week 4, I explored <a href="https://creators.spotify.com/">Spotify for Creators</a> as a podcast publishing platform. I recorded a short video podcast at the Bellevue College XR Lab Podcast Studio, sharing a brief overview of the lab, its history, and the Northwest XR EDU Network.</p>
+              <p class="podcast-title">Inside the XR Lab at Bellevue College</p>
+              <div class="embed spotify-player">
+                <iframe id="week-04-audio-player" src="https://open.spotify.com/embed/episode/3SOkMxy5VxsDlKitqpAilU" title="Inside the XR Lab at Bellevue College — Spotify podcast player" width="640" height="360" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen>Listen to Inside the XR Lab at Bellevue College on Spotify.</iframe>
+                <div id="week-04-video-player" class="spotify-player-api" aria-hidden="true"></div>
+              </div>
+              <p class="podcast-note">You can also watch the video version of this podcast directly on Spotify. <a href="https://open.spotify.com/episode/3SOkMxy5VxsDlKitqpAilU" aria-label="Watch Inside the XR Lab at Bellevue College on Spotify">Watch on Spotify</a></p>
+              <div class="podcast-resources">
+                <h4>Resources mentioned in the podcast</h4>
+                <ul>
+                  <li><a href="https://www.bellevuecollege.edu/xrlab/">Bellevue College XR Lab</a></li>
+                  <li><a href="https://www.bellevuecollege.edu/nwxr/">Northwest XR EDU Network</a></li>
+                </ul>
+              </div>
             </div>
           </article>
 

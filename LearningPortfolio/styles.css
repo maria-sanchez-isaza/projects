@@ -423,6 +423,62 @@ h1 {
   border: 1px solid var(--rule);
 }
 
+.podcast-title {
+  margin: 1.5rem 0 0;
+  font-weight: 600;
+}
+
+.spotify-player {
+  position: relative;
+  min-height: 22rem;
+  margin-top: 0.75rem;
+}
+
+.spotify-player > iframe,
+.spotify-player-api {
+  position: absolute;
+  inset: 0;
+}
+
+.spotify-player > iframe[hidden] {
+  display: none;
+}
+
+.spotify-player-api,
+.spotify-player > iframe:not(#week-04-audio-player) {
+  visibility: hidden;
+}
+
+.spotify-player > iframe:not(#week-04-audio-player).is-ready {
+  visibility: visible;
+}
+
+.podcast-note {
+  max-width: 65ch;
+  margin: 0.9rem 0 0;
+  color: var(--muted-ink);
+  font-size: 0.95rem;
+}
+
+.podcast-resources {
+  margin-top: 1.75rem;
+}
+
+.podcast-resources h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.podcast-resources ul {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.podcast-resources li + li {
+  margin-top: 0.35rem;
+}
+
 .site-footer {
   border-top: 1px solid var(--ink);
 }

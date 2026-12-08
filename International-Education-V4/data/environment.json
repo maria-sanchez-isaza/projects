@@ -1,0 +1,15 @@
+{
+  "asset": "./assets/point_cloud_1.compressed.ply",
+  "position": [
+    0,
+    0.36,
+    0
+  ],
+  "rotationDegrees": [
+    -180,
+    0,
+    0
+  ],
+  "scale": 1,
+  "encoding": "ply"
+}

@@ -10,7 +10,7 @@ export function createKeyboardControls({host,onFocus=()=>{}}){
   message.replaceChildren(document.createTextNode(text.slice(0,index)),strong,document.createTextNode(text.slice(index+instruction.length)));
  }
  return {sync(model,enabled){
-  if(!enabled){host.hidden=true;signature='';return}host.hidden=false;
+  if(!enabled){host.hidden=true;signature='';return}host.hidden=false;host.dataset.welcome=String(model.key==='reception');
   const key=JSON.stringify([model.key,model.title,model.message,model.progress,model.feedback,model.actions.map(a=>[a.label,a.disabled,a.selected,a.correct,a.role])]);if(key===signature)return;
   const wasInside=host.contains(document.activeElement);signature=key;heading.textContent=model.title;counter.textContent=model.progress||'';counter.hidden=!model.progress;renderMessage(model.message);buttons.replaceChildren();feedback.textContent=model.feedback||'';feedback.hidden=!model.feedback;
   let feedbackPlaced=false;model.actions.forEach((action,index)=>{if(action.role!=='answer'&&!feedbackPlaced&&model.feedback){buttons.append(feedback);feedbackPlaced=true}const button=document.createElement('button');button.type='button';button.textContent=(action.selected?(action.correct?'✓ Correct: ':'✕ Incorrect: '):'')+action.label;if(action.selected)button.classList.add(action.correct?'answerCorrect':'answerIncorrect');if(action.role==='home')button.classList.add('homeControl');button.disabled=!!action.disabled;button.onclick=()=>{if(!button.disabled)action.action()};button.onfocus=()=>onFocus(index);button.onblur=()=>onFocus(-1);buttons.append(button)});if(!feedbackPlaced)buttons.append(feedback);

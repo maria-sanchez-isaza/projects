@@ -21,3 +21,10 @@
 .keyboardControls button.answerCorrect{outline:3px solid #16804a;outline-offset:2px}.keyboardControls button.answerIncorrect{outline:3px solid #b62e2e;outline-offset:2px}.keyboardControls .answerFeedback{margin-top:18px;font-size:16px}.keyboardControls button.homeControl{align-self:flex-start;font-size:13px;min-height:40px;padding:8px 18px}
 
 .keyboardControls button.homeControl{align-self:flex-end;background:#e3e7eb;color:#334155;font-weight:500}.keyboardControls button.homeControl:hover:not(:disabled){background:#cfd6de}.keyboardControls button.answerCorrect:disabled,.keyboardControls button.answerIncorrect:disabled{opacity:1}.keyboardControls div .answerFeedback{margin:6px 0 10px}
+
+/* Mobile follow-up dialogue stays below the advisor. Welcome keeps its original rules. */
+body[data-mobile-layout="true"] .keyboardControls[data-welcome="false"]{
+ top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));width:auto;max-width:440px;max-height:min(56dvh,calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));padding:18px;
+}
+body[data-mobile-layout="true"] .keyboardControls[data-welcome="false"] h2{margin-bottom:12px}
+body[data-mobile-layout="true"] .keyboardControls[data-welcome="false"] div:not(:empty){margin-top:16px}

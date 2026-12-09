@@ -12,12 +12,11 @@
       "correctIndex": 1,
       "feedback": {
         "correct": {
-          "text": "You need CPT authorization before starting.",
+          "text": "Great job. Remember to check with International Education before starting any internship.",
           "audio": "Correct.mp3"
         },
         "incorrect": {
-          "text": "CPT authorization is required before you start working. Listen, then try again.",
-          "developmentText": "CPT authorization is required before you start working.",
+          "text": "Not quite. You must receive CPT authorization before starting to work. Try again.",
           "audio": "Incorrect.mp3"
         }
       }

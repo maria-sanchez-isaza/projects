@@ -19,3 +19,5 @@
 .keyboardControls .questionProgress{font-size:13px;color:#354c61;margin:0 0 12px}.questionProgress[hidden]{display:none}
 
 .keyboardControls button.answerCorrect{outline:3px solid #16804a;outline-offset:2px}.keyboardControls button.answerIncorrect{outline:3px solid #b62e2e;outline-offset:2px}.keyboardControls .answerFeedback{margin-top:18px;font-size:16px}.keyboardControls button.homeControl{align-self:flex-start;font-size:13px;min-height:40px;padding:8px 18px}
+
+.keyboardControls button.homeControl{align-self:flex-end;background:#e3e7eb;color:#334155;font-weight:500}.keyboardControls button.homeControl:hover:not(:disabled){background:#cfd6de}.keyboardControls button.answerCorrect:disabled,.keyboardControls button.answerIncorrect:disabled{opacity:1}.keyboardControls div .answerFeedback{margin:6px 0 10px}

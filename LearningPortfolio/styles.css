@@ -460,22 +460,26 @@ h1 {
   font-size: 0.95rem;
 }
 
-.podcast-resources {
+.podcast-resources,
+.video-resources {
   margin-top: 1.75rem;
 }
 
-.podcast-resources h4 {
+.podcast-resources h4,
+.video-resources h4 {
   margin: 0 0 0.5rem;
   font-size: 1rem;
   font-weight: 600;
 }
 
-.podcast-resources ul {
+.podcast-resources ul,
+.video-resources ul {
   margin: 0;
   padding-left: 1.3rem;
 }
 
-.podcast-resources li + li {
+.podcast-resources li + li,
+.video-resources li + li {
   margin-top: 0.35rem;
 }
 

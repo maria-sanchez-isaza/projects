@@ -1,0 +1,26 @@
+{
+  "requireCorrectAnswer": false,
+  "questions": [
+    {
+      "id": "cpt-internship",
+      "text": "You received an internship offer. What should you do first?",
+      "answers": [
+        "A. Start working immediately.",
+        "B. Get CPT authorization before starting.",
+        "C. Get an offer letter and start working."
+      ],
+      "correctIndex": 1,
+      "feedback": {
+        "correct": {
+          "text": "You need CPT authorization before starting.",
+          "audio": "Correct.mp3"
+        },
+        "incorrect": {
+          "text": "CPT authorization is required before you start working. Listen, then try again.",
+          "developmentText": "CPT authorization is required before you start working.",
+          "audio": "Incorrect.mp3"
+        }
+      }
+    }
+  ]
+}

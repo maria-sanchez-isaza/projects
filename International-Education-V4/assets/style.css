@@ -15,3 +15,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* Browser users always see both input summaries; VR is optional capability-based content. */
 .deviceInstructions{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:flex-start}.deviceInstructions section{flex:1 1 240px;max-width:none}#deviceChecking[hidden]{display:none}@media(max-width:620px){.deviceInstructions{gap:24px}.deviceInstructions section{flex-basis:100%}}
+
+.keyboardControls .questionProgress{font-size:13px;color:#354c61;margin:0 0 12px}.questionProgress[hidden]{display:none}
+
+.keyboardControls button.answerCorrect{outline:3px solid #16804a;outline-offset:2px}.keyboardControls button.answerIncorrect{outline:3px solid #b62e2e;outline-offset:2px}.keyboardControls .answerFeedback{margin-top:18px;font-size:16px}.keyboardControls button.homeControl{align-self:flex-start;font-size:13px;min-height:40px;padding:8px 18px}

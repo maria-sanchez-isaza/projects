@@ -1,0 +1,5 @@
+export function createQuestionSystem(config){
+ if(typeof config?.requireCorrectAnswer!=='boolean'||!Array.isArray(config.questions)||!config.questions.length)throw Error('Invalid activity configuration');
+ for(const q of config.questions)if(!q.id||!q.text||!Array.isArray(q.answers)||q.answers.length<2||!Number.isInteger(q.correctIndex)||!q.answers[q.correctIndex]||!q.feedback?.correct?.audio||!q.feedback?.incorrect?.audio)throw Error('Invalid activity question');
+ let index=0;return {get current(){return config.questions[index]},get progress(){return `Question ${index+1} of ${config.questions.length}`},reset(){index=0},next(){if(index<config.questions.length-1)index++},answer(choice){const q=config.questions[index];if(!Number.isInteger(choice)||!q.answers[choice])throw Error('Invalid answer');const correct=choice===q.correctIndex,advance=correct||!config.requireCorrectAnswer,feedback=q.feedback[correct?'correct':'incorrect'];return {correct,audio:feedback.audio,text:feedback.text,after:advance?(index===config.questions.length-1?'done':'next'):'question'}}};
+}

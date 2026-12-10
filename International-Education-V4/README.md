@@ -27,3 +27,5 @@ Verification: synthetic hand-contact/shared-flow/lazy-follow checks and complete
 
 
 Mobile presentation: the opening/loading and initial lobby welcome layouts are unchanged. Follow-up HTML panels are bottom-aligned with safe-area spacing and scroll within a 56dvh maximum. Mobile lobby Advisor View turns 20 degrees farther right; Office Entry/Advisor views are displayed 6cm lower, including office activity retries. These runtime offsets never change saved JSON and are disabled in VR and Scene Editor. Desktop/VR layouts and framing are unchanged.
+
+VR performance update: VR entry waits for Spark LoD preparation, requests 72 Hz where supported, and uses a provisional 0.9 framebuffer scale with fixed foveation 1. Desktop/mobile quality and saved transforms are unchanged. Diagnostics are off by default; development instructions are in the V4 project VR-PERFORMANCE.md.

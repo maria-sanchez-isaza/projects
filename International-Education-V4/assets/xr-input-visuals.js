@@ -11,12 +11,12 @@ export function createXRInputVisuals({renderer,rig}){
   function clear(){if(!active)return;const old=active;active=null;old.live=false;old.model.removeFromParent();disposeModel(old.model);old.proxy.dispatchEvent({type:'disconnected',data:old.source});old.model.clear()}
   hand.addEventListener('connected',event=>{clear();const source=event.data;if(!source.hand)return;
    const current={source,live:true,proxy:new Group(),model:null};active=current;
-   class SourceLoader extends GLTFLoader{load(url,onLoad,onProgress,onError){if(!current.live)return;return super.load(url,gltf=>{if(current.live){gltf.scene.traverse(o=>{if(o.isMesh){o.renderOrder=1600;for(const m of Array.isArray(o.material)?o.material:[o.material]){m.transparent=true;m.depthTest=false;m.depthWrite=false}}});onLoad(gltf);}else disposeModel(gltf.scene)},onProgress,error=>{if(current.live){console.warn('XR input model could not load:',url,error)}})}}
+   class SourceLoader extends GLTFLoader{load(url,onLoad,onProgress,onError){if(!current.live)return;return super.load(url,gltf=>{if(current.live){gltf.scene.traverse(o=>{if(o.isMesh){o.renderOrder=1600;for(const m of Array.isArray(o.material)?o.material:[o.material]){m.transparent=true;m.depthTest=true;m.depthWrite=true}}});onLoad(gltf);}else disposeModel(gltf.scene)},onProgress,error=>{if(current.live){console.warn('XR input model could not load:',url,error)}})}}
    const loader=new SourceLoader();if(source.hand){loader.setPath(new URL('./xr-profiles/generic-hand/',import.meta.url).href);current.proxy.joints=hand.joints;const factory=new XRHandModelFactory(loader);current.model=factory.createHandModel(current.proxy,'mesh');hand.add(current.model)}
    current.model.name='Tracked '+source.handedness+' hand';current.model.visible=false;current.proxy.dispatchEvent({type:'connected',data:source});
   });hand.addEventListener('disconnected',clear);
-  return {clear,update(){if(!active)return;const tracked=active.source.hand?hand.visible&&(hand.joints.wrist?.visible||hand.joints['index-finger-tip']?.visible):grip.visible;active.model.visible=renderer.xr.isPresenting&&!!tracked}};
+  return {clear,update(enabled=true){if(!active)return;const tracked=active.source.hand?hand.visible&&(hand.joints.wrist?.visible||hand.joints['index-finger-tip']?.visible):grip.visible;active.model.visible=enabled&&renderer.xr.isPresenting&&!!tracked}};
  });
  renderer.xr.addEventListener('sessionend',()=>slots.forEach(s=>s.clear()));
- return {update(){slots.forEach(s=>s.update())}};
+ return {update(enabled=true){slots.forEach(s=>s.update(enabled))}};
 }
